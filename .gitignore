@@ -1,0 +1,10 @@
+hotpot_data/
+runs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.env
+CLAUDE.md
+plan.md
