@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RAG Eval Harness</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; }
+    th { font-weight: 600; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .empty { color: #999; }
+  </style>
+</head>
+<body>
+  <h1>RAG Eval Harness</h1>
+  <div id="meta" class="meta"></div>
+  <table><tbody id="quality"></tbody></table>
+  <h2 style="font-size:1.1rem">Latency (ms)</h2>
+  <table>
+    <thead><tr><th>Stage</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th></tr></thead>
+    <tbody id="latency"></tbody>
+  </table>
+
+  <script>
+    const METRICS = [
+      ["hit_rate", "Hit rate"], ["context_precision", "Context precision"],
+      ["context_recall", "Context recall"], ["exact_match", "Exact match"],
+      ["f1", "Answer F1"], ["faithfulness", "Faithfulness"],
+    ];
+    const fmt = (x) => (x == null ? "—" : x.toFixed(3));
+
+    fetch("/metrics").then(r => r.ok ? r.json() : Promise.reject(r)).then(d => {
+      document.getElementById("meta").textContent =
+        `retriever: ${d.retriever}  ·  n=${d.n}  ·  top_k=${d.top_k}  ·  ${d.timestamp}`;
+      document.getElementById("quality").innerHTML = METRICS.map(
+        ([k, label]) => `<tr><th>${label}</th><td class="num">${fmt(d[k])}</td></tr>`
+      ).join("");
+      const lat = d.latency_ms;
+      document.getElementById("latency").innerHTML = ["retrieval", "generation", "total"].map(
+        s => `<tr><th>${s}</th><td class="num">${fmt(lat[s].p50)}</td>` +
+             `<td class="num">${fmt(lat[s].p95)}</td><td class="num">${fmt(lat[s].p99)}</td></tr>`
+      ).join("");
+    }).catch(() => {
+      document.getElementById("meta").innerHTML =
+        '<span class="empty">No run found. Run <code>python -m eval</code> first.</span>';
+    });
+  </script>
+</body>
+</html>
