@@ -54,6 +54,27 @@ uvicorn api.main:app --port 8000     # dashboard at http://localhost:8000
 
 `--no-judge` skips the (slow) faithfulness LLM calls for fast iteration.
 
+## Query your own PDFs
+
+The retrievers are source-agnostic — they index any `list[Chunk]` — so the same BM25 /
+dense / hybrid stack works over PDF text. `ingest/pdf.py` extracts text per page (via
+`pypdf`) and splits it into overlapping word-windows sized to fit the embedding token
+limit:
+
+```bash
+python -m query --pdf docs/sample.pdf \
+  --question "How many paid time off days do new employees get?" \
+  --retriever bm25 --chunk-words 40 --top-k 3
+# Retrieved 3 chunks from 7 total:
+#   [sample.pdf p1] ... Paid Time Off. New employees accrue eighteen days ...
+# A: 18 days
+```
+
+`--pdf` accepts a single file or a directory of PDFs. Default `--retriever` is `bm25`
+(in-memory, zero infra). `dense`/`hybrid` also work but share the pgvector `chunks` table
+with the eval corpus, so run them on a clean table if you want PDF-only results. Scanned /
+image-only PDFs produce no extractable text and are skipped.
+
 ## Results
 
 20 HotpotQA questions, top_k=5, `qwen3.5:4b`. Higher is better.
@@ -97,9 +118,10 @@ ordering can flip, which is exactly what the harness is for.
 ## Layout
 
 ```
-ingest/    Chunk model + HotpotQA loader (one deduped global corpus)
+ingest/    Chunk model + HotpotQA loader + PDF loader/chunker
 retrieval/ base · bm25 · dense (pgvector) · hybrid (RRF k=60) · registry
 generate/  Ollama client + prompt pipeline
 eval/      dataset · tracer · scorers/ · aggregator · __main__ (CLI)
+query/     ask questions over a PDF (__main__ CLI)
 api/       FastAPI /metrics + static dashboard
 ```

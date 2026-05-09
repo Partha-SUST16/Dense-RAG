@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 768 >>
+stream
+BT /F1 11 Tf 72 740 Td 15 TL
+(Acme Coffee Roasters - Employee Handbook) Tj T*
+() Tj T*
+(Remote Work Policy. Employees may work remotely up to three days per week.) Tj T*
+(Fully remote arrangements require director approval and a signed agreement.) Tj T*
+(Core collaboration hours are 10am to 3pm in the employee's local time zone.) Tj T*
+() Tj T*
+(Paid Time Off. New employees accrue eighteen days of paid time off in their) Tj T*
+(first year, rising to twenty-four days after three years of service. Unused) Tj T*
+(PTO up to five days may be carried into the following calendar year.) Tj T*
+() Tj T*
+(Expense Reimbursement. Expense reports must be submitted within thirty days) Tj T*
+(of the purchase. Approved expenses are reimbursed within two pay cycles.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 668 >>
+stream
+BT /F1 11 Tf 72 740 Td 15 TL
+(Security and Equipment) Tj T*
+() Tj T*
+(Device Security. All company laptops must connect through the Acme VPN when) Tj T*
+(accessing internal systems. Passwords rotate every ninety days and multi) Tj T*
+(factor authentication is mandatory for all email and code repositories.) Tj T*
+() Tj T*
+(Equipment Allowance. Each new employee receives a fourteen inch laptop and a) Tj T*
+(two hundred dollar home office stipend for a desk, chair, or monitor.) Tj T*
+(Hardware requests beyond the standard allowance go through the IT portal.) Tj T*
+() Tj T*
+(Support. For any handbook questions contact the People team at people@acme.test.) Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000317 00000 n 
+0000001136 00000 n 
+0000001262 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1981
+%%EOF
