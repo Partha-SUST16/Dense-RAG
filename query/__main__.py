@@ -32,6 +32,11 @@ def main() -> None:
         print(f"\nQ: {args.question}")
         print(f"A: {answer(args.question, hits)}")
 
+    sources = list(dict.fromkeys(h.metadata["title"] for h in hits))
+    print("\nSources:")
+    for src in sources:
+        print(f"  - {src}")
+
 
 if __name__ == "__main__":
     main()
